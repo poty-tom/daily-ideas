@@ -1,14 +1,20 @@
 # アイデア帳
-日々のアイデアをメモ帳にのこします
 
-## 環境構築
+Windows付箋に近い操作感で、ローカル保存できるアイデアメモ帳（Wails）です。
+
+## 実装済み機能
+- 付箋の一覧表示（更新日時降順）
+- 付箋の追加 / 編集 / 保存
+- 付箋のアーカイブ
+- 本文の部分一致検索（大文字小文字を区別しない）
+- JSONファイルへのローカル永続化（atomic write）
+
+## 開発起動
+```bash
+wails dev
 ```
-# プロジェクトテンプレート
-wails init -n <project_name> -t react-ts
 
-# フロント
-cd front && npm install
-
-# wails build
+## ビルド
+```bash
 wails build
 ```

@@ -1,59 +1,168 @@
-#app {
-    height: 100vh;
-    text-align: center;
+:root {
+  --bg: #f5f2e9;
+  --surface: #fffef8;
+  --line: #d9cfbb;
+  --ink: #2f2a22;
+  --muted: #746b5c;
+  --accent: #d8752e;
+  --accent-strong: #b7571f;
+  --danger: #a53a2b;
 }
 
-#logo {
-    display: block;
-    width: 50%;
-    height: 50%;
-    margin: auto;
-    padding: 10% 0 0;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    background-origin: content-box;
+.app-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 5%, #f9e8c7 0%, transparent 30%),
+    radial-gradient(circle at 90% 80%, #f6d9bf 0%, transparent 25%),
+    var(--bg);
+  color: var(--ink);
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 10px;
+  padding: 16px;
+  box-sizing: border-box;
 }
 
-.result {
-    height: 20px;
-    line-height: 20px;
-    margin: 1.5rem auto;
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
-.input-box .btn {
-    width: 60px;
-    height: 30px;
-    line-height: 30px;
-    border-radius: 3px;
-    border: none;
-    margin: 0 0 0 20px;
-    padding: 0 8px;
-    cursor: pointer;
+.search-input {
+  min-width: 220px;
+  flex: 1;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 10px 12px;
 }
 
-.input-box .btn:hover {
-    background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
-    color: #333333;
+.archived-toggle {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
 }
 
-.input-box .input {
-    border: none;
-    border-radius: 3px;
-    outline: none;
-    height: 30px;
-    line-height: 30px;
-    padding: 0 10px;
-    background-color: rgba(240, 240, 240, 1);
-    -webkit-font-smoothing: antialiased;
+.action-btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
 }
 
-.input-box .input:hover {
-    border: none;
-    background-color: rgba(255, 255, 255, 1);
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
-.input-box .input:focus {
-    border: none;
-    background-color: rgba(255, 255, 255, 1);
+.action-btn.danger {
+  color: var(--danger);
+}
+
+.error-banner {
+  border: 1px solid #cc5d4e;
+  background: #fce6e2;
+  color: #762a20;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.content-grid {
+  min-height: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(230px, 320px) 1fr;
+}
+
+.note-list {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: auto;
+}
+
+.note-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #fff;
+  color: inherit;
+  text-align: left;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.note-item.active {
+  border-color: var(--accent);
+  background: #fff7ee;
+}
+
+.note-title {
+  font-weight: 700;
+}
+
+.note-date {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.empty-list {
+  color: var(--muted);
+  padding: 16px;
+  text-align: center;
+}
+
+.editor-pane {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 10px;
+}
+
+.editor {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: 16px/1.6 "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgb(91 44 16 / 32%);
+}
+
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: 220px 1fr;
+  }
 }
